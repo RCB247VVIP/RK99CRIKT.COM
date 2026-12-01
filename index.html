@@ -1,1 +1,264 @@
-यह Purple & Black Gaming Design होगा। इसमें Home, Games, Gaming Updates और Contact सेक्शन होंगे। गेम बिना पैसे नहीं खेला जा सकता, इसे खेलने के लिए न्यूनतम ₹100 जमा करना ही होगा
+हमारी वेबसाइट का नाम RK99CRIKT.COM रहेगा और इसमें IPL स्कोर, गेम्स, होम पेज और गेमिंग अपडेट होंगे।यह Purple & Black Gaming Design होगा। इसमें Home, Games, Gaming Updates और Contact सेक्शन होंगे। गेम बिना पैसे नहीं खेला जा सकता, इसे खेलने के लिए न्यूनतम ₹100 जमा करना ही होगा
+हमारी वेबसाइट का नाम RK99CRIKT.COM रहेगा और इसमें IPL स्कोर, गेम्स, होम पेज और गेमिंग अपडेट होंगे।
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK99CRIKT.COM</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#171326;padding:20px;
+ border-bottom:2px solid #a855f7;
+ text-align:center;
+}
+.logo{font-size:27px;font-weight:bold;color:#c084fc}
+nav{display:flex;justify-content:center;gap:18px;
+ flex-wrap:wrap;padding:15px;background:#100d1c}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#c084fc}
+.hero{
+ text-align:center;padding:55px 15px;
+ background:linear-gradient(135deg,#241044,#090914);
+}
+.hero h1{font-size:34px;color:#d8b4fe}
+.hero p{color:#ccc}
+.btn{
+ display:inline-block;padding:12px 22px;
+ background:#9333ea;color:white;
+ border:0;border-radius:9px;
+ text-decoration:none;font-weight:bold;
+ cursor:pointer;margin:5px;
+}
+.section{padding:25px 16px;max-width:950px;margin:auto}
+.section h2{color:#c084fc}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.card{
+ background:#191527;padding:20px;border-radius:14px;
+ border:1px solid #35234e;text-align:center;
+}
+.card h3{color:#d8b4fe}
+.card p{color:#bbb}
+button{font-size:15px}
+.gamebox{
+ background:#191527;padding:20px;border-radius:14px;
+ margin-top:15px;text-align:center;
+}
+input{
+ padding:12px;border-radius:8px;border:1px solid #a855f7;
+ background:#090914;color:white;width:100%;
+ max-width:220px;font-size:17px;
+}
+#board{
+ display:grid;grid-template-columns:repeat(3,85px);
+ gap:7px;justify-content:center;margin:20px auto;
+}
+.cell{
+ height:85px;background:#302044;border:0;
+ color:white;font-size:32px;border-radius:9px;
+}
+footer{
+ background:#171326;text-align:center;padding:25px;
+ color:#aaa;margin-top:35px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">RK99CRIKT.COM</div>
+ <p>Gaming • Cricket • Entertainment</p>
+</header>
+
+<nav>
+ <a href="#home">Home</a>
+ <a href="#cricket">Cricket</a>
+ <a href="#games">Games</a>
+ <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+ <h1>WELCOME TO RK99CRIKT</h1>
+ <p>Your Free Gaming & Cricket Destination</p>
+ <a class="btn" href="#games">Play Games</a>
+ <a class="btn" href="#cricket">Cricket Scores</a>
+</section>
+
+<section class="section" id="cricket">
+ <h2>🏏 Cricket & IPL Live Scores</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>IPL Live Score</h3>
+   <p>Latest IPL match scores and updates.</p>
+   <a class="btn" href="https://www.cricbuzz.com/cricket-match/live-scores"
+   target="_blank">Check Live Score</a>
+  </div>
+  <div class="card">
+   <h3>Cricket News</h3>
+   <p>Latest cricket news and match updates.</p>
+   <a class="btn" href="https://www.espncricinfo.com/"
+   target="_blank">Read News</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <h2>🎮 Free Online Games</h2>
+
+ <div class="cards">
+  <div class="card">
+   <h3>🎯 Number Guess</h3>
+   <p>Guess the secret number between 1 and 20.</p>
+   <button class="btn" onclick="showGame('guess')">Play Now</button>
+  </div>
+
+  <div class="card">
+   <h3>❌⭕ Tic Tac Toe</h3>
+   <p>Play X and O with a friend.</p>
+   <button class="btn" onclick="showGame('tic')">Play Now</button>
+  </div>
+
+  <div class="card">
+   <h3>⚡ Reaction Test</h3>
+   <p>Test how quickly you can react.</p>
+   <button class="btn" onclick="showGame('reaction')">Play Now</button>
+  </div>
+ </div>
+
+ <div class="gamebox" id="gameArea">
+  <h3>Welcome to RK99CRIKT Games!</h3>
+  <p>Choose a game above to start playing.</p>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <h2>About RK99CRIKT</h2>
+ <div class="card">
+  <p>RK99CRIKT is a free gaming and cricket entertainment website.</p>
+  <p>Enjoy free games and cricket updates!</p>
+ </div>
+</section>
+
+<footer>
+ <h3>RK99CRIKT.COM</h3>
+ <p>Made for Gaming & Cricket Fans ❤️</p>
+ <p>© 2026 RK99CRIKT. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showGame(game){
+ let area=document.getElementById("gameArea");
+
+ if(game==="guess"){
+  let secret=Math.floor(Math.random()*20)+1;
+  let attempts=0;
+  area.innerHTML=`
+   <h3>🎯 Number Guessing Game</h3>
+   <p>Choose a number from 1 to 20</p>
+   <input id="guessInput" type="number" min="1" max="20" placeholder="Enter number">
+   <br><br>
+   <button class="btn" onclick="checkGuess()">Check</button>
+   <p id="guessResult"></p>
+   <button class="btn" onclick="showGame('guess')">Restart</button>
+  `;
+  window.checkGuess=function(){
+   let n=Number(document.getElementById("guessInput").value);
+   let result=document.getElementById("guessResult");
+   if(!Number.isInteger(n)||n<1||n>20){
+    result.innerText="Enter a number from 1 to 20";
+    return;
+   }
+   attempts++;
+   if(n===secret){
+    result.innerText="🎉 Correct! Attempts: "+attempts;
+   }else if(n<secret){
+    result.innerText="Try a bigger number!";
+   }else{
+    result.innerText="Try a smaller number!";
+   }
+  };
+ }
+
+ if(game==="tic"){
+  let board=["","","","","","","","",""];
+  let turn="X",over=false;
+  area.innerHTML=`
+   <h3>❌⭕ Tic Tac Toe</h3>
+   <div id="board">
+   ${board.map((v,i)=>`<button class="cell" onclick="playCell(${i})" id="c${i}"></button>`).join("")}
+   </div>
+   <p id="ticResult">Player X's turn</p>
+   <button class="btn" onclick="showGame('tic')">Restart</button>
+  `;
+  window.playCell=function(i){
+   if(board[i]||over)return;
+   board[i]=turn;
+   document.getElementById("c"+i).innerText=turn;
+   let wins=[
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+   ];
+   if(wins.some(w=>w.every(k=>board[k]===turn))){
+    document.getElementById("ticResult").innerText=turn+" Wins! 🎉";
+    over=true;
+   }else if(board.every(Boolean)){
+    document.getElementById("ticResult").innerText="It's a Draw!";
+    over=true;
+   }else{
+    turn=turn==="X"?"O":"X";
+    document.getElementById("ticResult").innerText="Player "+turn+"'s turn";
+   }
+  };
+ }
+
+ if(game==="reaction"){
+  area.innerHTML=`
+   <h3>⚡ Reaction Speed Test</h3>
+   <p>Press Start, wait for green, then tap quickly!</p>
+   <button class="btn" id="startBtn" onclick="startReaction()">Start</button>
+   <button class="btn" id="reactBtn" style="background:#555"
+   onclick="tapReaction()" disabled>WAIT...</button>
+   <p id="reactionResult">Ready?</p>
+  `;
+  window.reactReady=false;
+  window.reactStart=0;
+  window.reactTimer=null;
+  window.startReaction=function(){
+   clearTimeout(window.reactTimer);
+   window.reactReady=false;
+   let b=document.getElementById("reactBtn");
+   b.disabled=true;
+   b.innerText="WAIT...";
+   b.style.background="#555";
+   document.getElementById("reactionResult").innerText="Wait for green...";
+   window.reactTimer=setTimeout(()=>{
+    window.reactReady=true;
+    window.reactStart=performance.now();
+    b.disabled=false;
+    b.innerText="TAP NOW!";
+    b.style.background="#16a34a";
+   },1500+Math.random()*3000);
+  };
+  window.tapReaction=function(){
+   if(!window.reactReady)return;
+   let time=Math.round(performance.now()-window.reactStart);
+   window.reactReady=false;
+   document.getElementById("reactBtn").disabled=true;
+   document.getElementById("reactBtn").innerText="DONE";
+   document.getElementById("reactionResult").innerText="Your reaction time: "+time+" ms";
+  };
+ }
+}
+</script>
+
+</body>
+</html>
