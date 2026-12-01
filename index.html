@@ -262,3 +262,290 @@ function showGame(game){
 
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RK99CRIKT Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090713;color:white;font-family:Arial}
+header{text-align:center;padding:20px;background:#171027;border-bottom:2px solid #a855f7}
+.logo{font-size:27px;font-weight:bold;color:#d8b4fe}
+.balance{background:#28183c;padding:12px;text-align:center;color:#facc15;font-weight:bold}
+nav{display:flex;overflow:auto;gap:20px;padding:15px;background:#171027}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+.hero{text-align:center;padding:35px 12px;background:linear-gradient(135deg,#421477,#100a20)}
+.hero h1{color:#e9d5ff}
+button{background:#9333ea;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px}
+.section{padding:18px;max-width:950px;margin:auto}
+.section h2{color:#d8b4fe}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#191328;border:1px solid #493063;border-radius:13px;padding:16px;text-align:center}
+.card h3{color:#d8b4fe}
+.card p{color:#c4b5d0;font-size:13px}
+.game{background:#191328;border:1px solid #633b85;border-radius:15px;padding:20px;text-align:center;margin-top:15px;min-height:170px}
+input{padding:12px;width:150px;background:#090713;color:white;border:1px solid #a855f7;border-radius:8px}
+footer{text-align:center;padding:25px;background:#171027;color:#aaa;margin-top:30px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:10px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 RK99CRIKT.COM</div>
+<p>FREE GAMING ZONE</p>
+</header>
+
+<div class="balance">
+🪙 VIRTUAL COINS: ∞ UNLIMITED
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#games">Games</a>
+<a href="#cricket">Cricket</a>
+<a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+<h1>WELCOME TO RK99CRIKT</h1>
+<p>Play Free Games • Earn Points • Have Fun</p>
+<button onclick="document.getElementById('games').scrollIntoView()">PLAY NOW 🎮</button>
+</section>
+
+<section class="section" id="games">
+<h2>🎮 ALL FREE GAMES</h2>
+
+<div class="grid">
+<div class="card">
+<h3>🃏 Card Master</h3>
+<p>Play a free card challenge</p>
+<button onclick="cardGame()">PLAY</button>
+</div>
+
+<div class="card">
+<h3>🐔 Chicken Road</h3>
+<p>Cross the road and score</p>
+<button onclick="chickenGame()">PLAY</button>
+</div>
+
+<div class="card">
+<h3>✈️ Sky Flight</h3>
+<p>Fly and collect stars</p>
+<button onclick="skyGame()">PLAY</button>
+</div>
+
+<div class="card">
+<h3>🏃 Avatar Run</h3>
+<p>Run and collect points</p>
+<button onclick="avatarGame()">PLAY</button>
+</div>
+
+<div class="card">
+<h3>🎯 Lucky Number</h3>
+<p>Guess the secret number</p>
+<button onclick="numberGame()">PLAY</button>
+</div>
+
+<div class="card">
+<h3>🎡 Spin Wheel</h3>
+<p>Spin for free bonus points</p>
+<button onclick="spinGame()">PLAY</button>
+</div>
+
+<div class="card">
+<h3>❌ Tic Tac Toe</h3>
+<p>Play with a friend</p>
+<button onclick="ticGame()">PLAY</button>
+</div>
+
+<div class="card">
+<h3>⚡ Reaction Test</h3>
+<p>Test your speed</p>
+<button onclick="reactionGame()">PLAY</button>
+</div>
+</div>
+
+<div class="game" id="game">
+<h3>🎮 SELECT YOUR GAME</h3>
+<p>Choose any game to start playing!</p>
+</div>
+</section>
+
+<section class="section" id="cricket">
+<h2>🏏 Cricket Live Score</h2>
+<div class="card">
+<p>Check latest cricket scores</p>
+<button onclick="window.open('https://www.cricbuzz.com/cricket-match/live-scores','_blank')">LIVE SCORES</button>
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>About Us</h2>
+<div class="card">
+<p>RK99CRIKT is a free gaming and entertainment website.</p>
+<p>All games use virtual points only. No deposits or cash betting.</p>
+</div>
+</section>
+
+<footer>
+<h3>RK99CRIKT.COM</h3>
+<p>Free Gaming Entertainment ❤️</p>
+<p>© 2026 RK99CRIKT</p>
+</footer>
+
+<script>
+const area=()=>document.getElementById("game");
+function msg(t){area().innerHTML=t}
+
+function cardGame(){
+msg(`<h3>🃏 CARD MASTER</h3>
+<p>Pick a card. Highest card wins the round!</p>
+<button onclick="pickCard()">PICK CARD</button>
+<p id="cardResult"></p>`);
+}
+function pickCard(){
+let a=1+Math.floor(Math.random()*13);
+let b=1+Math.floor(Math.random()*13);
+let s=a>b?"You win!":a<b?"Computer wins!":"Draw!";
+document.getElementById("cardResult").innerText=
+"You: "+a+" | Computer: "+b+" — "+s;
+}
+
+function chickenGame(){
+window.chick=0;
+msg(`<h3>🐔 CHICKEN ROAD</h3>
+<p>Help the chicken cross safely!</p>
+<div style="font-size:55px">🐔</div>
+<p id="chickScore">Distance: 0</p>
+<button onclick="crossRoad()">CROSS ROAD</button>
+<button onclick="chickenGame()">RESTART</button>
+<p id="chickMsg">Ready?</p>`);
+}
+function crossRoad(){
+let safe=Math.random()>.3;
+if(safe){
+window.chick++;
+document.getElementById("chickScore").innerText="Distance: "+window.chick;
+document.getElementById("chickMsg").innerText="🐔 Safe crossing! Keep going!";
+}else{
+document.getElementById("chickMsg").innerText="🚧 Road blocked! Game over. Score: "+window.chick;
+}
+}
+
+function skyGame(){
+window.sky=0;
+msg(`<h3>✈️ SKY FLIGHT</h3>
+<div style="font-size:55px">✈️</div>
+<p>Tap to fly and collect stars!</p>
+<p id="skyScore">Stars: 0</p>
+<button onclick="fly()">FLY UP 🚀</button>
+<button onclick="skyGame()">RESTART</button>
+<p id="skyMsg">Ready for takeoff?</p>`);
+}
+function fly(){
+window.sky++;
+document.getElementById("skyScore").innerText="Stars: "+window.sky;
+document.getElementById("skyMsg").innerText="⭐ Great flying! Keep collecting!";
+}
+
+function avatarGame(){
+window.run=0;
+msg(`<h3>🏃 AVATAR RUN</h3>
+<div style="font-size:55px">🏃</div>
+<p>Tap RUN to move forward!</p>
+<p id="runScore">Distance: 0</p>
+<button onclick="runStep()">RUN</button>
+<button onclick="avatarGame()">RESTART</button>`);
+}
+function runStep(){
+window.run++;
+document.getElementById("runScore").innerText="Distance: "+window.run;
+}
+
+function numberGame(){
+window.secret=1+Math.floor(Math.random()*20);
+msg(`<h3>🎯 LUCKY NUMBER</h3>
+<p>Guess a number from 1 to 20</p>
+<input id="guess" type="number" min="1" max="20">
+<button onclick="guessNumber()">CHECK</button>
+<p id="guessMsg"></p>
+<button onclick="numberGame()">NEW GAME</button>`);
+}
+function guessNumber(){
+let n=Number(document.getElementById("guess").value);
+let r=document.getElementById("guessMsg");
+if(!Number.isInteger(n)||n<1||n>20){r.innerText="Enter 1 to 20";return}
+r.innerText=n===window.secret?"🎉 Correct!":n<window.secret?"Try higher!":"Try lower!";
+}
+
+function spinGame(){
+msg(`<h3>🎡 FREE SPIN WHEEL</h3>
+<div style="font-size:65px">🎡</div>
+<p id="spinResult">Spin for a surprise!</p>
+<button onclick="spin()">SPIN NOW</button>`);
+}
+function spin(){
+let prizes=["⭐ 10 Points","🌟 20 Points","🎁 50 Points","🏆 100 Points"];
+document.getElementById("spinResult").innerText=
+prizes[Math.floor(Math.random()*prizes.length)];
+}
+
+function ticGame(){
+window.board=["","","","","","","","",""];
+window.turn="X";window.done=false;
+msg(`<h3>❌⭕ TIC TAC TOE</h3>
+<div style="display:grid;grid-template-columns:repeat(3,75px);gap:5px;justify-content:center">
+${window.board.map((x,i)=>`<button id="t${i}" style="height:65px;font-size:25px" onclick="ticMove(${i})"></button>`).join("")}
+</div>
+<p id="ticMsg">Player X's turn</p>
+<button onclick="ticGame()">RESTART</button>`);
+}
+function ticMove(i){
+if(window.done||window.board[i])return;
+window.board[i]=window.turn;
+document.getElementById("t"+i).innerText=window.turn;
+let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+if(wins.some(w=>w.every(k=>window.board[k]===window.turn))){
+document.getElementById("ticMsg").innerText=window.turn+" WINS!";
+window.done=true;return;
+}
+if(window.board.every(Boolean)){
+document.getElementById("ticMsg").innerText="DRAW!";
+window.done=true;return;
+}
+window.turn=window.turn==="X"?"O":"X";
+document.getElementById("ticMsg").innerText="Player "+window.turn+"'s turn";
+}
+
+function reactionGame(){
+msg(`<h3>⚡ REACTION TEST</h3>
+<p id="reactMsg">Press Start and wait for green!</p>
+<button onclick="startReact()">START</button>
+<button id="tapBtn" style="background:#555" disabled onclick="tapReact()">TAP NOW</button>`);
+}
+function startReact(){
+clearTimeout(window.rt);
+window.ready=false;
+document.getElementById("tapBtn").disabled=true;
+document.getElementById("tapBtn").style.background="#555";
+document.getElementById("reactMsg").innerText="Wait for green...";
+window.rt=setTimeout(()=>{
+window.ready=true;window.started=performance.now();
+document.getElementById("tapBtn").disabled=false;
+document.getElementById("tapBtn").style.background="#16a34a";
+},1500+Math.random()*2500);
+}
+function tapReact(){
+if(!window.ready)return;
+window.ready=false;
+document.getElementById("tapBtn").disabled=true;
+document.getElementById("reactMsg").innerText=
+"Your speed: "+Math.round(performance.now()-window.started)+" ms!";
+}
+</script>
+</body>
+</html>
