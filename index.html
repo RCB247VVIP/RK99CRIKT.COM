@@ -549,3 +549,226 @@ document.getElementById("reactMsg").innerText=
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RK99CRIKT Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090713;color:white;font-family:Arial}
+.hidden{display:none!important}
+button{border:0;border-radius:9px;padding:12px;background:#9333ea;color:white;font-weight:bold;cursor:pointer}
+input{width:100%;padding:14px;margin:8px 0;background:#171027;border:1px solid #604080;border-radius:9px;color:white}
+.auth{max-width:400px;margin:65px auto;padding:25px;background:#191328;border:1px solid #7545a0;border-radius:18px;text-align:center}
+.logo{font-size:27px;color:#d8b4fe;font-weight:bold}
+header{padding:18px;background:#171027;display:flex;align-items:center;justify-content:space-between}
+.coins{padding:12px;text-align:center;background:#29183e;color:#facc15}
+.menu{position:relative}
+.dropdown{position:absolute;right:0;top:40px;width:190px;background:#211832;padding:10px;border-radius:12px;z-index:5}
+.dropdown button{display:block;width:100%;margin:5px 0;text-align:left}
+.hero{text-align:center;padding:30px 10px;background:linear-gradient(140deg,#54228a,#100a20)}
+main{padding:17px;max-width:950px;margin:auto}
+h2{color:#d8b4fe}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#191328;border:1px solid #493063;padding:15px;border-radius:13px;text-align:center}
+.card .emoji{font-size:38px}
+.card p{font-size:13px;color:#c4b5d0}
+.game{background:#191328;border:1px solid #7545a0;padding:20px;border-radius:14px;text-align:center;margin-top:18px}
+footer{text-align:center;padding:25px;color:#aaa}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="auth">
+<div class="auth">
+<div class="logo">👑 RK99CRIKT</div>
+<p>Welcome to Gaming World</p>
+<div>
+<button onclick="setMode('login')">LOGIN</button>
+<button onclick="setMode('signup')">SIGN UP</button>
+</div>
+<h3 id="authTitle">Login</h3>
+<input id="username" placeholder="Enter your player name">
+<button style="width:100%" onclick="enterSite()">CONTINUE</button>
+<p id="authMessage">Enter your player name to continue.</p>
+<small>Demo account only. No password or payment details.</small>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+<header>
+<div class="logo">RK99CRIKT</div>
+<div class="menu">
+<button onclick="toggleMenu()">⋮</button>
+<div class="dropdown hidden" id="dropdown">
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('leader')">🏆 Leaderboard</button>
+<button onclick="showPage('profile')">👤 My Profile</button>
+<button onclick="showPage('history')">📜 Game History</button>
+<button onclick="logout()">🚪 Logout</button>
+</div>
+</div>
+</header>
+
+<div class="coins">🪙 VIRTUAL COINS: ∞</div>
+
+<div id="home">
+<div class="hero">
+<h1>WELCOME <span id="playerName"></span>!</h1>
+<p>Your Free Gaming Destination</p>
+<button onclick="document.getElementById('games').scrollIntoView()">PLAY GAMES 🎮</button>
+</div>
+
+<main>
+<h2>🎮 Popular Games</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🐔</div><h3>Chicken Road</h3><p>Free crossing arcade game</p><button onclick="play('chicken')">PLAY</button></div>
+<div class="card"><div class="emoji">✈️</div><h3>Sky Flight</h3><p>Fly and collect stars</p><button onclick="play('sky')">PLAY</button></div>
+<div class="card"><div class="emoji">🃏</div><h3>Teen Card</h3><p>Free card challenge</p><button onclick="play('cards')">PLAY</button></div>
+<div class="card"><div class="emoji">🏃</div><h3>Avatar Run</h3><p>Run and collect points</p><button onclick="play('run')">PLAY</button></div>
+<div class="card"><div class="emoji">🎯</div><h3>Lucky Number</h3><p>Guess the number</p><button onclick="play('number')">PLAY</button></div>
+<div class="card"><div class="emoji">🎡</div><h3>Free Spin</h3><p>Spin for fun</p><button onclick="play('spin')">PLAY</button></div>
+<div class="card"><div class="emoji">❌⭕</div><h3>Tic Tac Toe</h3><p>Play with a friend</p><button onclick="play('tic')">PLAY</button></div>
+<div class="card"><div class="emoji">⚡</div><h3>Reaction Test</h3><p>Test your speed</p><button onclick="play('reaction')">PLAY</button></div>
+</div>
+
+<div id="games" class="game">
+<h3>🎮 Choose a game above</h3>
+<p>Your games will open here.</p>
+</div>
+
+<h2 id="cricket">🏏 Cricket Live</h2>
+<div class="card">
+<p>Open current cricket scores</p>
+<button onclick="window.open('https://www.cricbuzz.com/cricket-match/live-scores','_blank')">LIVE SCORES</button>
+</div>
+</main>
+</div>
+
+<div id="leader" class="hidden"><main><h2>🏆 Leaderboard</h2><div class="card">Player: <span id="leaderName"></span><p>Demo leaderboard – no global player rankings yet.</p></div><button onclick="showPage('home')">Back Home</button></main></div>
+
+<div id="profile" class="hidden"><main><h2>👤 My Profile</h2><div class="card"><p>Player: <span id="profileName"></span></p><p>Account: Demo profile</p></div><button onclick="showPage('home')">Back Home</button></main></div>
+
+<div id="history" class="hidden"><main><h2>📜 Game History</h2><div class="card">Your demo game history will appear here.</div><button onclick="showPage('home')">Back Home</button></main></div>
+
+<footer>RK99CRIKT.COM<br>Free Gaming Entertainment © 2026</footer>
+</section>
+
+<script>
+let mode="login";
+function setMode(m){
+ mode=m;
+ document.getElementById("authTitle").innerText=m==="login"?"Login":"Create Account";
+ document.getElementById("authMessage").innerText=m==="login"?"Enter your player name.":"Choose a player name.";
+}
+function enterSite(){
+ let name=document.getElementById("username").value.trim();
+ if(name.length<3){alert("Enter at least 3 characters");return}
+ sessionStorage.setItem("rk_player",name);
+ openDashboard(name);
+}
+function openDashboard(name){
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ ["playerName","leaderName","profileName"].forEach(id=>document.getElementById(id).innerText=name);
+}
+function logout(){
+ sessionStorage.removeItem("rk_player");
+ location.reload();
+}
+function toggleMenu(){
+ document.getElementById("dropdown").classList.toggle("hidden");
+}
+function showPage(page){
+ ["home","leader","profile","history"].forEach(p=>document.getElementById(p).classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.getElementById("dropdown").classList.add("hidden");
+ window.scrollTo(0,0);
+}
+function play(type){
+ let box=document.getElementById("games");
+ let games={
+ chicken:`<h3>🐔 Chicken Road</h3><p>Cross safely to increase your score!</p><div style="font-size:45px">🐔</div><p id="score">Distance: 0</p><button onclick="stepChicken()">CROSS</button><button onclick="play('chicken')">RESTART</button>`,
+ sky:`<h3>✈️ Sky Flight</h3><div style="font-size:55px">✈️</div><p id="score">Stars: 0</p><button onclick="addScore('⭐ Star collected!')">FLY</button>`,
+ cards:`<h3>🃏 Free Card Challenge</h3><p>Pick your card!</p><button onclick="pickCard()">PICK CARD</button><p id="result"></p>`,
+ run:`<h3>🏃 Avatar Run</h3><div style="font-size:50px">🏃</div><p id="score">Distance: 0</p><button onclick="addScore('Run completed!')">RUN</button>`,
+ number:`<h3>🎯 Lucky Number</h3><p>Guess 1 to 10</p><input id="guess" type="number"><button onclick="guess()">CHECK</button><p id="result"></p>`,
+ spin:`<h3>🎡 Free Spin</h3><div style="font-size:55px">🎡</div><button onclick="spin()">SPIN</button><p id="result"></p>`,
+ tic:`<h3>❌⭕ Tic Tac Toe</h3><p>Play X and O</p><div id="board" style="display:grid;grid-template-columns:repeat(3,65px);justify-content:center"></div><p id="result">Player X's turn</p><button onclick="play('tic')">RESTART</button>`,
+ reaction:`<h3>⚡ Reaction Test</h3><p id="result">Press Start and wait for green!</p><button onclick="startReaction()">START</button><button id="tap" disabled onclick="tapReaction()">TAP</button>`
+ };
+ box.innerHTML=games[type];
+ if(type==="chicken")window.chick=0;
+ if(type==="tic")startTic();
+}
+function addScore(msg){
+ let s=document.getElementById("score");
+ if(s)s.innerText="Score: "+(++window.points|| (window.points=1));
+}
+function stepChicken(){
+ let safe=Math.random()>.3;
+ if(safe){window.chick++;document.getElementById("score").innerText="Distance: "+window.chick;}
+ else{document.getElementById("score").innerText="Game over! Final distance: "+window.chick;}
+}
+function pickCard(){
+ let a=1+Math.floor(Math.random()*13);
+ document.getElementById("result").innerText="Your card value: "+a;
+}
+function guess(){
+ let n=Number(document.getElementById("guess").value);
+ document.getElementById("result").innerText=n===window.secret?"Correct!":"Try again!";
+}
+window.secret=1+Math.floor(Math.random()*10);
+function spin(){
+ document.getElementById("result").innerText=["⭐ 10 points","🌟 20 points","🎁 50 points"][Math.floor(Math.random()*3)];
+}
+function startTic(){
+ window.b=Array(9).fill("");
+ window.turn="X";window.finished=false;
+ let board=document.getElementById("board");
+ board.innerHTML="";
+ for(let i=0;i<9;i++){
+ let b=document.createElement("button");
+ b.style.height="60px";b.innerText="";
+ b.onclick=()=>move(i,b);
+ board.appendChild(b);
+ }
+}
+function move(i,b){
+ if(window.b[i]||window.finished)return;
+ window.b[i]=window.turn;b.innerText=window.turn;
+ let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ if(w.some(x=>x.every(j=>window.b[j]===window.turn))){
+ document.getElementById("result").innerText=window.turn+" wins!";
+ window.finished=true;return;
+ }
+ if(window.b.every(Boolean)){document.getElementById("result").innerText="Draw!";window.finished=true;return}
+ window.turn=window.turn==="X"?"O":"X";
+ document.getElementById("result").innerText="Player "+window.turn+"'s turn";
+}
+function startReaction(){
+ clearTimeout(window.timer);window.ready=false;
+ let b=document.getElementById("tap");b.disabled=true;
+ document.getElementById("result").innerText="Wait for green...";
+ window.timer=setTimeout(()=>{
+ window.ready=true;window.start=performance.now();b.disabled=false;
+ b.style.background="#16a34a";
+ document.getElementById("result").innerText="TAP NOW!";
+ },1500+Math.random()*2500);
+}
+function tapReaction(){
+ if(!window.ready)return;
+ window.ready=false;document.getElementById("tap").disabled=true;
+ document.getElementById("result").innerText=Math.round(performance.now()-window.start)+" ms";
+}
+let saved=sessionStorage.getItem("rk_player");
+if(saved)openDashboard(saved);
+</script>
+</body>
+ </html>
+ 
