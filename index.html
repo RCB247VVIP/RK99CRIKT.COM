@@ -1,388 +1,236 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS GAMING</title>
+cd /mnt/user-data/outputs && python3 - <<'PY'
+import re
+s = open('gaming-club.html', encoding='utf-8').read()
+def rep(a, b):
+    global s
+    assert a in s, a[:50]
+    s = s.replace(a, b, 1)
 
-<style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:Arial,sans-serif;
-}
-body{
- background:#080817;
- color:white;
-}
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:20px 6%;
- background:#101026;
- border-bottom:1px solid #29204e;
-}
-.logo{
- color:#a855ff;
- font-size:25px;
- font-weight:bold;
-}
-nav a{
- color:white;
- text-decoration:none;
- margin:0 10px;
- font-size:14px;
-}
-nav a:hover{color:#bd70ff}
-.login{
- background:#792cff;
- padding:10px 20px;
- border-radius:20px;
- color:white;
- border:0;
- cursor:pointer;
-}
-.hero{
- padding:65px 7%;
- background:linear-gradient(120deg,#160c38,#371078,#101027);
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:25px;
- flex-wrap:wrap;
-}
-.hero h1{
- font-size:45px;
- margin-bottom:15px;
-}
-.hero h1 span{color:#bd70ff}
-.hero p{
- color:#c4badc;
- line-height:1.7;
-}
-.hero button{
- margin-top:25px;
- padding:13px 25px;
- background:#8b35ff;
- color:white;
- border:0;
- border-radius:8px;
- cursor:pointer;
-}
-.hero-card{
- background:#21143e;
- padding:30px;
- border:1px solid #7842c5;
- border-radius:15px;
- min-width:230px;
- text-align:center;
-}
-.container{padding:35px 6%}
-.heading{
- font-size:24px;
- margin-bottom:22px;
-}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-.card{
- background:#15152c;
- border:1px solid #30264c;
- padding:20px;
- border-radius:13px;
-}
-.card h3{margin-bottom:12px}
-.card p{
- color:#aaa4c2;
- font-size:14px;
- margin:8px 0;
-}
-.tag{
- display:inline-block;
- background:#39205d;
- color:#c78cff;
- padding:5px 10px;
- border-radius:15px;
- font-size:12px;
- margin-bottom:12px;
-}
-.card button{
- margin-top:15px;
- padding:10px 18px;
- background:#812fff;
- color:white;
- border:0;
- border-radius:7px;
- cursor:pointer;
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
- gap:15px;
-}
-.stat{
- background:#17152e;
- border-radius:12px;
- padding:23px;
- text-align:center;
- border:1px solid #30264c;
-}
-.stat h2{color:#b56aff;margin-bottom:8px}
-table{
- width:100%;
- border-collapse:collapse;
- background:#15152c;
- border-radius:12px;
- overflow:hidden;
-}
-th,td{
- padding:15px 12px;
- text-align:left;
- border-bottom:1px solid #30264c;
- font-size:14px;
-}
-th{color:#bd80ff}
-tr:hover{background:#24203f}
-.profile{
- display:flex;
- align-items:center;
- gap:20px;
- flex-wrap:wrap;
-}
-.avatar{
- width:65px;
- height:65px;
- background:#792cff;
- border-radius:50%;
- display:grid;
- place-items:center;
- font-size:27px;
-}
-footer{
- text-align:center;
- padding:30px;
- background:#101026;
- color:#aaa;
- margin-top:30px;
-}
-.modal{
- display:none;
- position:fixed;
- inset:0;
- background:#000b;
- align-items:center;
- justify-content:center;
- padding:15px;
-}
-.modal-box{
- background:#19152e;
- padding:25px;
- border-radius:15px;
- width:100%;
- max-width:350px;
-}
-.modal-box input{
- width:100%;
- padding:12px;
- margin:10px 0;
- border-radius:7px;
- border:1px solid #55417b;
- background:#0c0c1b;
- color:white;
-}
-@media(max-width:600px){
- header{flex-wrap:wrap;gap:15px}
- nav{width:100%;display:flex;flex-wrap:wrap;gap:12px}
- nav a{margin:0}
- .hero h1{font-size:34px}
- .hero{padding:45px 6%}
- .container{padding:25px 5%}
-}
-</style>
-</head>
+# tokens + fonts
+rep('--bg:#1c1240; --panel:#2a1b5e; --line:#4a3a8c; --ink:#fff7ea; --soft:#c9bfee;\n  --pink:#ff5c8a; --sun:#ffd23f; --teal:#2ec4b6;',
+    '--bg:#0c0b1e; --panel:#16143a; --line:#2f2a6b; --ink:#f2efff; --soft:#a9a3d6;\n  --pink:#ff2d75; --sun:#22e4ff; --teal:#34d399; --violet:#7c3aed;')
+rep('--head:"Baloo 2","Trebuchet MS",sans-serif; --body:"DM Sans",system-ui,sans-serif;',
+    '--head:"Chakra Petch","Trebuchet MS",sans-serif; --body:"Inter",system-ui,sans-serif;')
+rep('family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;600', 'family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600')
+rep('Gaming club website with a sound loading screen, login and signup, a games lobby, leaderboard and profile.',
+    'Dark purple gaming club website with a sound loading screen, split-screen login and signup, sidebar dashboard, tournaments, leaderboard and profile.')
 
-<body>
+css = """
+.logo{background:linear-gradient(90deg,var(--sun),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important;font-style:italic}
+#startBtn{background:linear-gradient(90deg,var(--violet),var(--pink));box-shadow:0 6px 0 #4c1d95}
+#bar i.lit{background:linear-gradient(var(--sun),var(--violet));border-color:var(--sun)}
+.btn,#toast{color:#04121f}
+#auth.on{display:grid;grid-template-columns:1fr 1fr;padding:0;align-items:stretch;min-height:100vh}
+.art{background:linear-gradient(135deg,#19c8e8 0%,#6d4ae0 50%,#ff2d75 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;color:#fff}
+.art h2{font-family:var(--head);font-style:italic;font-weight:700;font-size:clamp(1.8rem,5vw,3rem);margin:0;line-height:1.05}
+.art p{margin:0;max-width:30ch}
+.shield{width:110px;height:132px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.formside{display:flex;align-items:center;justify-content:center;padding:20px}
+#app{grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:#100e2b;border-right:2px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;align-self:start;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:1.4rem;font-style:italic}
+.brand .shield{width:38px;height:46px;filter:none}
+.side .nav{flex-direction:column;margin:16px 0;flex:1}
+.side .nav button{flex:none;text-align:left;border-color:transparent;font-size:1rem}
+.side .nav button.on{background:linear-gradient(90deg,var(--violet),#5b21b6);border-color:var(--violet)}
+.lvl{font-size:.85rem;color:var(--soft)}
+.xp{height:8px;background:var(--panel);border-radius:6px;margin-top:6px;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--pink))}
+#home{max-width:none;width:100%;margin:0;padding:20px 22px 40px}
+.who{font-family:var(--head);font-weight:700;font-size:1.6rem}
+.big{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:18px}
+.heroC{background:radial-gradient(circle at 80% 20%,#6d28d9 0,transparent 55%),linear-gradient(135deg,#1d1553,#0f0c2e);border:2px solid var(--line);border-radius:20px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.heroC h2{font-family:var(--head);font-style:italic;font-weight:700;font-size:clamp(2rem,6vw,3.4rem);line-height:1;margin:0}
+.heroC p{margin:0;color:var(--soft)}
+.pill{align-self:flex-start;background:var(--violet);border-radius:8px;padding:3px 10px;font-size:.8rem;font-weight:600}
+.btn.sm{width:auto;align-self:flex-start;padding:10px 22px;margin:0}
+.side2{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.side2 p{margin:0;color:var(--soft)}
+.side2 h3,.panel h3{font-family:var(--head);margin:0 0 6px;font-size:1.3rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-family:var(--head);font-size:1.6rem;color:var(--sun)}
+.stat span{font-size:.8rem;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
+.li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.li:last-child{border:0}.li em{color:var(--soft);font-style:normal}
+.rank{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--line);font-weight:700}
+.r1{background:#f5a623;color:#2b1d00}.r2{background:#2f9bff}.r3{background:#e8553d}
+tr.me td{color:var(--sun)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tcard{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.tp{height:90px;display:grid;place-items:center;font-size:2.4rem;background:linear-gradient(135deg,#19c8e8,#6d4ae0)}
+.tb{padding:14px;display:flex;flex-direction:column;gap:4px}
+.tb b{font-family:var(--head);font-size:1.2rem}
+.tb small{color:var(--soft)}
+.tb .btn:disabled{opacity:.5}
+.score{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.score b.w{color:var(--teal)}.score b.l{color:var(--pink)}
+@media(max-width:820px){
+ #auth.on{grid-template-columns:1fr;min-height:0}.art{padding:22px}.shield{width:70px;height:84px}
+ #app{grid-template-columns:1fr}
+ .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:2px solid var(--line)}
+ .side .nav{flex-direction:row;overflow-x:auto;margin:6px 0;width:100%;flex:none}
+ .side .nav button{flex:0 0 auto;white-space:nowrap}
+ .lvl{display:none}.big,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+}
+"""
+rep('</style>', css + '</style>')
 
-<header>
- <div class="logo">⚡ NEXUS GAMING</div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#games">Games</a>
-  <a href="#tournaments">Tournaments</a>
-  <a href="#leaderboard">Leaderboard</a>
-  <a href="#community">Community</a>
- </nav>
- <button class="login" onclick="openLogin()">Login</button>
-</header>
+rep('<body>\n', '''<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="shield" viewBox="0 0 100 120"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e4ff"/><stop offset="1" stop-color="#ff2d75"/></linearGradient></defs><path d="M50 4 94 20v42c0 26-20 44-44 54C26 106 6 88 6 62V20z" fill="#1b1760" stroke="url(#gs)" stroke-width="6"/><rect x="24" y="46" width="52" height="28" rx="14" fill="#3b3aa8"/><path d="M35 54h6v-5h4v5h5v4h-5v5h-4v-5h-6z" fill="#22e4ff"/><circle cx="62" cy="55" r="3.5" fill="#ff2d75"/><circle cx="69" cy="62" r="3.5" fill="#34d399"/></symbol></svg>
+''')
 
-<section class="hero" id="home">
- <div>
-  <h1>PLAY BEYOND<br><span>THE LIMIT.</span></h1>
-  <p>Your gaming universe. Your community.<br>
-  Play together, compete and become a champion.</p>
-  <button onclick="openLogin()">JOIN NEXUS</button>
- </div>
- <div class="hero-card">
-  <div style="font-size:65px">🎮</div>
-  <h2>NEXUS ARENA</h2>
-  <p>Welcome to your gaming world!</p>
- </div>
-</section>
+rep('<section id="auth">\n  <div class="card">', '<section id="auth">\n<div class="art"><svg class="shield"><use href="#shield"/></svg><h2>Play. Connect. Win.</h2><p>Free account banao aur 1000 virtual coins pao.</p></div><div class="formside">\n  <div class="card">')
+rep('  </div>\n</section>\n<div id="app">', '  </div></div>\n</section>\n<div id="app">')
 
-<section class="container">
- <h2 class="heading">📊 Gaming Statistics</h2>
- <div class="stats">
-  <div class="stat"><h2>1,250</h2><p>Players</p></div>
-  <div class="stat"><h2>48</h2><p>Tournaments</p></div>
-  <div class="stat"><h2>850</h2><p>Matches Played</p></div>
-  <div class="stat"><h2>320</h2><p>Achievements</p></div>
- </div>
-</section>
+app = '''<div id="app">
+<aside class="side">
+  <div class="brand"><svg class="shield"><use href="#shield"/></svg>Nukkad</div>
+  <nav class="nav">
+    <button data-v="home" class="on">🏠 Dashboard</button><button data-v="games">🎮 Games</button><button data-v="tour">🏆 Tournaments</button><button data-v="board">📊 Leaderboard</button><button data-v="me">👤 Profile</button>
+  </nav>
+  <div class="lvl"><span id="lvTxt">Level 1</span><div class="xp"><i id="xpBar"></i></div></div>
+</aside>
+<main id="home">
+  <header><div><small style="color:var(--soft)">Welcome back</small><div class="who" id="hiName"></div></div>
+    <div class="tools"><div class="coins" id="coins">🪙 0</div><button id="mute" aria-label="Sound on ya off">🔊 Sound</button></div></header>
 
-<section class="container" id="games">
- <h2 class="heading">🎮 Popular Games</h2>
- <div class="cards">
-  <div class="card">
-   <div style="font-size:40px">🔫</div>
-   <h3>Battle Arena</h3>
-   <p>Action multiplayer gaming.</p>
-   <button onclick="joinGame('Battle Arena')">Explore Game</button>
+  <div class="view on" id="v-home">
+    <div class="big">
+      <div class="heroC"><span class="pill">Free to play</span><h2>Play beyond<br>the limit.</h2><p>Dosto ke saath khelo, coins jeeto, leaderboard pe aao. Sab kuch virtual coins se.</p><button class="btn sm" id="goGames">Games khelo</button></div>
+      <div class="side2"><span class="pill" style="background:var(--pink)">Live now</span><h3>Nukkad Championship</h3><p>Elite squads. Ek bada trophy.</p><button class="btn sm alt" id="goTour">Tournaments dekho</button></div>
+    </div>
+    <div class="stats"><div class="stat"><b id="stCoins">0</b><span>Coins</span></div><div class="stat"><b id="stPlayed">0</b><span>Games khele</span></div><div class="stat"><b id="stWon">0</b><span>Jeete</span></div><div class="stat"><b id="stRate">-</b><span>Win rate</span></div></div>
+    <div class="two">
+      <div class="panel"><h3>Clans</h3><div class="li"><span>Silver Wolves</span><em>128 members</em></div><div class="li"><span>Phoenix Rising</span><em>96 members</em></div><div class="li"><span>Dark Knights</span><em>74 members</em></div></div>
+      <div class="panel"><h3>Events</h3><div class="li"><span>Weekend Blitz</span><em>Sat 8 PM</em></div><div class="li"><span>Dice Showdown</span><em>Sun 6 PM</em></div><div class="li"><span>Wheel Masters</span><em>Fri 9 PM</em></div></div>
+    </div>
   </div>
-  <div class="card">
-   <div style="font-size:40px">🏎️</div>
-   <h3>Racing Legends</h3>
-   <p>High speed racing challenges.</p>
-   <button onclick="joinGame('Racing Legends')">Explore Game</button>
-  </div>
-  <div class="card">
-   <div style="font-size:40px">⚔️</div>
-   <h3>Fantasy Quest</h3>
-   <p>Adventure and strategy.</p>
-   <button onclick="joinGame('Fantasy Quest')">Explore Game</button>
-  </div>
- </div>
-</section>
 
-<section class="container" id="tournaments">
- <h2 class="heading">🏆 Upcoming Tournaments</h2>
- <div class="cards">
-  <div class="card">
-   <span class="tag">FREE ENTRY</span>
-   <h3>Solo Championship</h3>
-   <p>Mode: Solo</p>
-   <p>Entry: Free</p>
-   <p>Reward: 500 Points</p>
-   <button onclick="joinTournament('Solo Championship')">Register</button>
+  <div class="view" id="v-games">
+    <section class="hero"><h2>Khelo, jeeto, leaderboard pe aao</h2><p>Har game free hai aur sirf virtual coins se chalta hai.</p></section>
+    <p class="notice">Yahan asli paise ka koi lena-dena nahi hai. Coins sirf maze ke liye hain, inhe paise mein nahi badla ja sakta.</p>
+    <div class="grid" id="games"></div>
   </div>
-  <div class="card">
-   <span class="tag">FREE ENTRY</span>
-   <h3>Squad Showdown</h3>
-   <p>Mode: Squad</p>
-   <p>Entry: Free</p>
-   <p>Reward: 1000 Points</p>
-   <button onclick="joinTournament('Squad Showdown')">Register</button>
-  </div>
-  <div class="card">
-   <span class="tag">FREE ENTRY</span>
-   <h3>Royal Battle</h3>
-   <p>Mode: Duo</p>
-   <p>Entry: Free</p>
-   <p>Reward: 750 Points</p>
-   <button onclick="joinTournament('Royal Battle')">Register</button>
-  </div>
- </div>
-</section>
 
-<section class="container" id="leaderboard">
- <h2 class="heading">👑 Top Players</h2>
- <table>
-  <thead>
-   <tr><th>Rank</th><th>Player</th><th>Wins</th><th>Points</th></tr>
-  </thead>
-  <tbody id="ranking">
-   <tr><td>#1</td><td>ShadowHunter</td><td>42</td><td>2500</td></tr>
-   <tr><td>#2</td><td>DarkLegend</td><td>36</td><td>2100</td></tr>
-   <tr><td>#3</td><td>ProGamer</td><td>29</td><td>1800</td></tr>
-   <tr><td>#4</td><td>NightRider</td><td>24</td><td>1500</td></tr>
-  </tbody>
- </table>
-</section>
+  <div class="view" id="v-play"><button class="back" id="back">&larr; Games par wapas</button>
+    <div class="card" style="width:100%;max-width:480px"><h2 id="pTitle"></h2><p id="pHelp" style="color:var(--soft);margin:0"></p>
+      <div class="row" id="pOpts"></div>
+      <label for="bet">Bet (coins)</label><input id="bet" type="number" min="1" value="50" inputmode="numeric">
+      <button class="btn" id="go">Khelo</button><div class="result" id="res" aria-live="polite"></div></div></div>
 
-<section class="container" id="community">
- <h2 class="heading">🌐 Community</h2>
- <div class="cards">
-  <div class="card">
-   <h3>👥 Friends</h3>
-   <p>Connect with other gamers.</p>
+  <div class="view" id="v-tour">
+    <section class="hero"><h2>Tournaments</h2><p>Entry fee virtual coins mein hoti hai. Registration abhi demo hai, live match system baad mein jodenge.</p></section>
+    <div class="tgrid" id="tourGrid"></div>
+    <h3 style="font-family:var(--head);margin:24px 0 10px">Recent matches</h3>
+    <div class="panel" style="padding:0"><div class="score"><span>Velocity Vipers</span><span><b class="w">2</b> - <b class="l">0</b></span><span>Neon Ninjas</span></div><div class="score"><span>Quantum Questers</span><span><b class="w">2</b> - <b class="l">1</b></span><span>Galactic Guardians</span></div><div class="score"><span>Atomic Assassins</span><span><b class="l">0</b> - <b class="w">2</b></span><span>Apex Avengers</span></div></div>
   </div>
-  <div class="card">
-   <h3>💬 Discussions</h3>
-   <p>Share your gaming experience.</p>
-  </div>
-  <div class="card">
-   <h3>🏅 Achievements</h3>
-   <p>Collect badges and points.</p>
-  </div>
- </div>
-</section>
 
-<section class="container">
- <h2 class="heading">👤 My Gamer Profile</h2>
- <div class="card profile">
-  <div class="avatar">🎮</div>
-  <div>
-   <h2 id="playerName">Guest Gamer</h2>
-   <p id="playerStatus">New Member</p>
-   <p>Level: 1 | Points: 0</p>
-  </div>
- </div>
-</section>
+  <div class="view" id="v-board"><h2 style="font-family:var(--head)">Leaderboard</h2>
+    <table><thead><tr><th>#</th><th>Player</th><th>Coins</th><th>Win rate</th></tr></thead><tbody id="rows"></tbody></table>
+    <p style="color:var(--soft);font-size:.85rem">Pehle 4 players demo hain. Baaki is device ke players hain.</p></div>
 
-<div class="modal" id="loginModal">
- <div class="modal-box">
-  <h2>Join NEXUS</h2>
-  <input id="username" placeholder="Enter your gamer name">
-  <button class="login" onclick="login()">Create Profile</button>
-  <button class="login" onclick="closeLogin()" style="background:#444">Close</button>
- </div>
-</div>
+  <div class="view" id="v-me"><div class="card" style="width:100%;max-width:480px"><h2 id="meName"></h2><p id="meStats" style="color:var(--soft)"></p>
+    <button class="btn alt" id="bonus">Daily bonus lo (+500)</button><p class="err" id="bonusMsg"></p><button class="btn" id="logout" style="background:var(--pink);color:#fff">Logout</button></div></div>
+</main></div>
 
-<footer>
- <h3 style="color:#b56aff">NEXUS GAMING</h3>
- <p>Play Together. Grow Together. Win Together.</p>
- <p style="margin-top:12px">© 2026 Nexus Gaming</p>
-</footer>
+'''
+s = re.sub(r'<div id="app">.*?(?=<div id="toast")', lambda m: app, s, count=1, flags=re.S)
 
-<script>
-function openLogin(){
- document.getElementById('loginModal').style.display='flex';
+# JS patches
+rep('["games","play","board","me"].forEach', '["home","games","play","tour","board","me"].forEach')
+rep('$("app").style.display = "block"; refresh(); show("games");', '$("app").style.display = "grid"; refresh(); show("home");')
+rep('$("meName").textContent = u.name;', '''$("meName").textContent = u.name; $("hiName").textContent = u.name;
+  $("stCoins").textContent = u.coins; $("stPlayed").textContent = u.played; $("stWon").textContent = u.won;
+  $("stRate").textContent = u.played ? Math.round(u.won/u.played*100) + "%" : "-";
+  $("lvTxt").textContent = "Level " + (Math.floor(u.played/5)+1); $("xpBar").style.width = (u.played%5)*20 + "%";
+  drawTours();''')
+
+i = s.index('function drawBoard(){'); j = s.index('$("bonus").onclick')
+board = '''var DEMO = [["ProGamer99",5200,160,142],["ShadowHunter",3800,150,128],["BattleLegend",2900,140,119],["NinjaWarrior",2100,130,105]];
+function drawBoard(){
+  var tb = $("rows"); tb.textContent = "";
+  var list = Object.keys(users).map(function(k){ var u = users[k]; return {n:u.name,c:u.coins,p:u.played,w:u.won,me:k===me}; });
+  DEMO.forEach(function(d){ list.push({n:d[0],c:d[1],p:d[2],w:d[3]}); });
+  list.sort(function(a,b){ return b.c - a.c; }).slice(0,10).forEach(function(u,i){
+    var tr = document.createElement("tr"); if(u.me) tr.className = "me";
+    [null,u.n,u.c,u.p ? Math.round(u.w/u.p*100)+"%" : "-"].forEach(function(t,k){
+      var td = document.createElement("td");
+      if(k===0){ var r = document.createElement("span"); r.className = "rank r"+(i+1); r.textContent = i+1; td.appendChild(r); }
+      else td.textContent = t;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
 }
-function closeLogin(){
- document.getElementById('loginModal').style.display='none';
-}
-function login(){
- let name=document.getElementById('username').value.trim();
- if(!name){
-  alert('Enter your gamer name');
-  return;
- }
- document.getElementById('playerName').innerText=name;
- document.getElementById('playerStatus').innerText='Community Member';
- closeLogin();
- alert('Welcome to NEXUS '+name+'!');
-}
-function joinGame(game){
- alert('You selected '+game+'!');
-}
-function joinTournament(name){
- alert('You selected '+name+'. Tournament registration demo!');
-}
-</script>
 
-</body>
-    </html>
-    
+'''
+s = s[:i] + board + s[j:]
+
+tours = '''var tours = [["🪙","Weekend Blitz","Coin Flip",0,500,12],["🎲","Dice Showdown","Dice",100,2000,32],["🎡","Wheel Masters","Spin Wheel",200,5000,9]];
+function drawTours(){
+  var g = $("tourGrid"), u = users[me]; if(!g || !u) return; g.textContent = ""; u.reg = u.reg || {};
+  tours.forEach(function(t){
+    var c = document.createElement("div"); c.className = "tcard";
+    c.innerHTML = '<div class="tp">'+t[0]+'</div><div class="tb"><b>'+t[1]+'</b><small>Game: '+t[2]+'</small><small>Entry: '+(t[3] ? t[3]+" coins" : "Free")+'</small><small>Pool: '+t[4]+' coins</small><small>Spots bache: '+t[5]+'</small></div>';
+    var b = document.createElement("button"); b.className = "btn"; b.disabled = !!u.reg[t[1]]; b.textContent = u.reg[t[1]] ? "Joined" : "Register";
+    b.onclick = function(){
+      if(u.coins < t[3]){ toast("Itne coins nahi hain"); return; }
+      u.coins -= t[3]; u.reg[t[1]] = 1; save("ngc_users", users); refresh(); jingle(); toast(t[1] + " mein register ho gaye!");
+    };
+    c.lastChild.appendChild(b); g.appendChild(c);
+  });
+}
+$("goGames").onclick = function(){ show("games"); };
+$("goTour").onclick = function(){ show("tour"); };
+
+'''
+rep('document.getElementById("mute").onclick', tours + 'document.getElementById("mute").onclick')
+open('gaming-club.html','w',encoding='utf-8').write(s)
+print(len(s))
+PY
+node -e "
+const s=require('fs').readFileSync('/mnt/user-data/outputs/gaming-club.html','utf8');
+const m=s.match(/<script>([\s\S]*)<\/script>/)[1];
+try{new Function(m);console.log('syntax ok')}catch(e){console.log(e.message)}"cd /mnt/user-data/outputs && python3 - <<'PY'
+s = open('gaming-club.html', encoding='utf-8').read()
+i = s.index('var wheel = [0,0,0.5,1,2,3];')
+j = s.index('var cur = null, pick = 0;')
+new = r'''var wheel = [0,0,0.5,1,2,3];
+var CN = ["","A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function R(n){ return 1 + Math.floor(Math.random()*n); }
+function pickOf(a){ return a[Math.floor(Math.random()*a.length)]; }
+function G(ic,name,tag,help,opts,run){ return {ic:ic,name:name,tag:tag,help:help,opts:opts,run:run}; }
+var games = [
+  G("🪙","Coin Flip","Luck game","Head ya Tail chuno. Sahi nikla to 2x.",["Head","Tail"],function(c){ var r = R(2)-1; return {mult: r===c ? 2 : 0, text: (r?"Tail":"Head") + " aaya"}; }),
+  G("🎲","Dice","Luck game","Dice 1-3 low hai, 4-6 high hai. Sahi chuno, 2x jeeto.",["Low (1-3)","High (4-6)"],function(c){ var d = R(6); return {mult: ((d>3)?1:0)===c ? 2 : 0, text: "Dice: " + d}; }),
+  G("🎡","Spin Wheel","Luck game","Wheel ghumao. 0x se 3x tak coins mil sakte hain.",null,function(){ var m = pickOf(wheel); return {mult:m, text:"Wheel: " + m + "x"}; }),
+  G("✌","Rock Paper Scissors","Skill game","Computer ko haraao. Jeete to 2x, draw to bet wapas.",["Rock","Paper","Scissors"],function(c){ var k = R(3)-1, n = ["Rock","Paper","Scissors"]; return {mult: k===c ? 1 : ((c-k+3)%3===1 ? 2 : 0), text:"Computer ne " + n[k] + " chuna"}; }),
+  G("♥","Red or Black","Card game","Card ka rang batao. Sahi hua to 2x.",["Red","Black"],function(c){ var red = R(2)===1; return {mult: (red?0:1)===c ? 2 : 0, text:"Card: " + pickOf(red?["♥","♦"]:["♠","♣"]) + CN[R(13)]}; }),
+  G("🃏","High Card","Card game","Aapka card dealer se bada ho to 2x. Barabar to bet wapas.",null,function(){ var a = R(13), b = R(13); return {mult: a>b ? 2 : a===b ? 1 : 0, text:"Aapka " + CN[a] + ", dealer ka " + CN[b]}; }),
+  G("🎴","Andar Bahar","Card game","Andar ya Bahar chuno. Sahi side to 2x.",["Andar","Bahar"],function(c){ var w = R(2)-1; return {mult: w===c ? 2 : 0, text:["Andar","Bahar"][w] + " mein card aaya"}; }),
+  G("🎰","Slots","Luck game","3 same = 10x, 2 same = bet wapas.",null,function(){ var S = ["🍒","🍋","🔔","⭐","7⃣"], r = [0,0,0].map(function(){ return pickOf(S); }), u = new Set(r).size; return {mult: u===1 ? 10 : u===2 ? 1 : 0, text:r.join(" ")}; }),
+  G("🎟","Scratch Card","Luck game","Card scratch karo. 0x se 5x tak inaam.",null,function(){ var m = pickOf([0,0,0,0,0,1,2,5]); return {mult:m, text:"Card se nikla: " + m + "x"}; }),
+  G("🔢","Lucky Number","Luck game","1 se 5 mein number chuno. Sahi to 4x.",["1","2","3","4","5"],function(c){ var n = R(5); return {mult: n===c+1 ? 4 : 0, text:"Lucky number: " + n}; }),
+  G("☯","Odd or Even","Luck game","Number odd hoga ya even? Sahi to 2x.",["Odd","Even"],function(c){ var n = R(100); return {mult: (n%2===0?1:0)===c ? 2 : 0, text:"Number: " + n}; }),
+  G("♠","Teen Patti Lite","Card game","3-3 card ka total. Aapka bada to 2x.",null,function(){ var a = R(13)+R(13)+R(13), b = R(13)+R(13)+R(13); return {mult: a>b ? 2 : a===b ? 1 : 0, text:"Aapka total " + a + ", dealer ka " + b}; }),
+  G("7⃣","Lucky 7","Luck game","2 dice ka total. Kam, seven ya zyada? Seven par 5x.",["7 se kam","Seven","7 se zyada"],function(c){ var d = R(6)+R(6), r = d<7 ? 0 : d===7 ? 1 : 2; return {mult: r===c ? (r===1 ? 5 : 2) : 0, text:"Total: " + d}; }),
+  G("🎯","Roulette Lite","Luck game","Red/Black par 2x, Green par 14x.",["Red","Black","Green"],function(c){ var n = Math.floor(Math.random()*37), col = n===0 ? 2 : (n%2===1 ? 0 : 1); return {mult: col===c ? (col===2 ? 14 : 2) : 0, text:"Number " + n + " (" + ["Red","Black","Green"][col] + ")"}; }),
+  G("📦","Treasure Box","Luck game","3 box mein se ek mein khazana hai. Sahi box par 3x.",["Box 1","Box 2","Box 3"],function(c){ var w = R(3)-1; return {mult: w===c ? 3 : 0, text:"Khazana Box " + (w+1) + " mein tha"}; }),
+  G("🏏","Cricket Predict","Sports game","Agli ball ka result batao. Sahi to 3x.",["Four","Six","Out","Single"],function(c){ var n = ["Four","Six","Out","Single"], k = R(4)-1; return {mult: k===c ? 3 : 0, text:"Ball: " + n[k]}; }),
+  G("⚔","Dice Duel","Luck game","2 dice ka total computer se bada ho to 2x.",null,function(){ var a = R(6)+R(6), b = R(6)+R(6); return {mult: a>b ? 2 : a===b ? 1 : 0, text:"Aapke " + a + ", computer ke " + b}; }),
+  G("📈","Hi-Lo Card","Card game","Agla card bada aayega ya chhota? Sahi to 2x.",["Higher","Lower"],function(c){ var a = R(13), b = R(13); return {mult: (b>a?0:b<a?1:-1)===c ? 2 : 0, text:"Card " + CN[a] + " ke baad " + CN[b] + " aaya"}; })
+];
+'''
+s = s[:i] + new + s[j:]
+a = '[["🃏","Teen Patti"],["♟","Chess"],["❓","Quiz"]]'
+assert a in s
+s = s.replace(a, '[["♟","Chess"],["❓","Quiz"]]', 1)
+open('gaming-club.html','w',encoding='utf-8').write(s)
+PY
+node -e "
+const s=require('fs').readFileSync('/mnt/user-data/outputs/gaming-club.html','utf8');
+const m=s.match(/<script>([\s\S]*)<\/script>/)[1];
+try{new Function(m);console.log('syntax ok')}catch(e){console.log(e.message)}"
